@@ -1,0 +1,8 @@
+# {phase}-pass.yaml — 上游 agent 写，下游 gate 验真。禁写空 flag
+# D17 去点新名（Mac/Obsidian Finder 可见）·三件 = dev-done.yaml / unit-pass.yaml / mock-integration-pass.yaml
+# gate 兼容期双认旧名（.dev-done.yaml 等点前缀）+ 新名（去点）·新落地一律用去点新名。
+cmd: <复跑命令>
+exit: 0
+out_sha256: <输出 sha256>
+ts: <ISO8601>
+artifact: .evidence/<story>/<phase>.log

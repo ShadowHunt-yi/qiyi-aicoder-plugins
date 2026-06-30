@@ -1,0 +1,7 @@
+{
+  "name": "qiyi-feishu",
+  "description": "飞书双 skill 套件——qiyi-feishu-comment（飞书 RFC 评论循环评审的内迭代收敛器：读 RFC 全文 + 读所有评论 → 重构正文 + 决策入 §2 → 整篇 overwrite 一次写回 + 评论全 mark solved）+ qiyi-feishu-diagram（飞书画图统一 skill：三渲染方式——直转图 mermaid 自动转可编辑图 / 精绘图 mind_map 语义配色 / 手画图 shape+connector 坐标控制，既给人看又给 AI 读回）。",
+  "homepage": "https://github.com/qiyi-workflow/qiyi-aicoder-plugins",
+  "repository": "https://github.com/qiyi-workflow/qiyi-aicoder-plugins",
+  "license": "MIT"
+}

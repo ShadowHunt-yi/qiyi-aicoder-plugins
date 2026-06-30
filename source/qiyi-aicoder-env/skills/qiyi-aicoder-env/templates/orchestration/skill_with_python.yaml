@@ -1,0 +1,20 @@
+# orchestration template for project_kind: skill_with_python
+# 自然语言 + Python skill（少量场景 · skill 含 python 后端）
+
+uat_template: skill_with_python.md
+# UAT 主线：fresh env install → trigger skill → python 调用断言 + 产物验真
+
+evaluator_chain:
+  - agent_dispatch_check
+  - pytest_full
+  - selftest
+  - ruff_check
+  - mypy_check
+  - marketplace_publish_gate
+
+reviewer_paths:
+  path_1_general: true
+  path_2_adversarial: true        # python 代码安全
+  path_3_edge_case: true
+
+deployer_target: marketplace_publish

@@ -1,0 +1,24 @@
+# qiyi-aicoder-env global.yaml v0.3
+# 复制到 ~/.claude/qiyi-aicoder-env/global.yaml 后生效
+# 作用：定义跨项目默认值（L2 层，L3 .qiyi/user.yaml 覆盖，L1 templates/orchestration/{kind}.yaml 兜底）
+
+# ── 用户级身份（L2）· RFC「用户身份升级用户级登记」────────────────────────────
+# 一处登记、所有项目复用。首次 establish/auto-heal 缺全局身份会交互问一次写这里，
+# 或设环境变量 QIYI_USER_DISPLAY_NAME + QIYI_USER_OPEN_ID 自动写入。
+# 项目级 .qiyi/user.yaml 同名字段逐字段覆盖此处（L3 > L2）。
+display_name: ""        # 用户称呼（由用户输入，禁锁 qiyi/ceo · NFR17）
+feishu_open_id: ""      # 飞书 IM 推送目标 open_id（ou_xxxx；留空跳过 IM 推送）
+preferred_channel: feishu_im  # 通道偏好
+# registered_at: 登记时自动写入（ISO8601）
+
+project_kind: ""  # 填入 5 enum 之一，或留空（空时由 detect_project_kind 自动探测）
+# 合法值：skill_natural_language | skill_with_python | cron_task | java_backend | java_vue_fullstack
+
+orchestration_override:
+  # 覆盖 templates/orchestration/{kind}.yaml 的 L1 默认值
+  # 例：禁用对抗 reviewer（path_2_adversarial: false 会覆盖 L1 的 true）
+  # 以下为示例，按需启用，不用的行删除或注释掉：
+  # evaluator_chain: []           # 空列表 = 跳过 evaluator（谨慎使用）
+  # reviewer_paths:
+  #   path_2_adversarial: false   # 全局关闭对抗路
+  # deployer_target: ""           # 留空 = 不覆盖 L1

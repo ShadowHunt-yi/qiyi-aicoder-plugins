@@ -1,0 +1,44 @@
+.env
+.env.local
+.env.*.local
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+*.swp
+*.swo
+.cache-selftest/
+dist/
+build/
+node_modules/
+
+# P2B-S1 (A1/A3 · RFC v0.3 §2.5 · 2026-06-01) — source/*/ 开发产物兜底排除：
+# 各 skill 的 dev/ 收敛后散落开发产物（contract*/stories.yaml/docs/uat/.evidence/
+# .*-staging/RESUME.md 等）不进 marketplace 仓 git。仅保留 marketplace 成品边界——
+# skills/（成品）与 .claude-plugin/（plugin manifest）经反排除整树重新纳入。
+# 注：git 语义要求先忽略 source/*/* 两级再反排除子树（直接 source/*/ 忽略整目录会
+#     让反排除子目录失效——目录被忽略后 git 不遍历进去）。
+source/*/*
+!source/*/skills/
+!source/*/skills/**
+!source/*/.claude-plugin/
+!source/*/.claude-plugin/**
+# 原生 source/<skill>/agents/ 后须反排除让 plugin 根 agents/ 真进 git（与 skills/ 同构）。否则
+# bump.sh git add ./source/<skill>/agents/（无 -f）→ exit 1 "paths are ignored"、10 agent 发不出去。
+!source/*/agents/
+!source/*/agents/**
+
+# W21-S1 (D-E · RFC v0.7 §3.3 · 2026-06-05) — 开发仓明牌哨兵 DEV-REPO-MARKER.md 须 tracked 进
+# git（随仓走·让 is_self_repo 在所有设备 / clone 后仍认出开发仓·否则 5/28 误删全局 agent 雷复发）。
+# 单文件反排除。注：哨兵不进 bump.sh 发布白名单 → 不发给业务项目（W21-S7）·tracked ≠ 发布。
+!source/*/DEV-REPO-MARKER.md
+
+# P2B ship blocker fix (RFC v0.4 · 2026-06-01) — 上面 !source/*/skills/** 反排除整树太宽，
+# 会放行 skills/ 内 pytest 开发产物（.coverage / .pytest_cache）。在反排除之后再忽略这两类，
+# 堵通用盲区（对所有 skill 生效；git 后置规则覆盖前置反排除，故必须置于反排除之后）。
+**/.coverage
+**/.pytest_cache/

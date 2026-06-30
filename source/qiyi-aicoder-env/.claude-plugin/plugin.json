@@ -1,0 +1,7 @@
+{
+  "name": "qiyi-aicoder-env",
+  "description": "环境管家——在任意代码项目建立/检查/修复 AI 编程工作环境（CLAUDE.md 场景分流铁律、.rfc-approved gate、契约·flag·UAT 模板、第三方 skill 映射、门禁 hook）并备齐 9 个 agent，环境就绪后交棒主 agent 按方法论编排。本 skill 只管环境，不做流程编排。",
+  "homepage": "https://github.com/qiyi-workflow/qiyi-aicoder-plugins",
+  "repository": "https://github.com/qiyi-workflow/qiyi-aicoder-plugins",
+  "license": "MIT"
+}

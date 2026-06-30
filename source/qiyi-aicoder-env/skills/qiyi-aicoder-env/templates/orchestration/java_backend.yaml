@@ -1,0 +1,18 @@
+# orchestration template for project_kind: java_backend
+# Java 后端服务（qiyi BI 后端 / Qiyi Assistant后端 / Spring Boot）
+
+uat_template: java_backend.md
+# UAT 主线：role login → java API 调（Spring Boot）→ assert state + DB schema 验断
+
+evaluator_chain:
+  - mvn_test
+  - integration_test
+  - role_based_permission_check
+  - db_schema_validate
+
+reviewer_paths:
+  path_1_general: true
+  path_2_adversarial: true        # 权限 + SQL 注入 + Java 安全
+  path_3_edge_case: true
+
+deployer_target: jar_package + deploy + health_check

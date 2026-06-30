@@ -1,0 +1,18 @@
+# orchestration template for project_kind: cron_task
+# cron 定时任务（qiyi 各 cron skill / sync_wiki_to_train / daily-report / decisions-notify 等）
+
+uat_template: cron_task.md
+# UAT 主线：cron schedule trigger → 真跑 → assert side effect + monitor first fire
+
+evaluator_chain:
+  - pytest_full
+  - selftest
+  - real_cron_job_start           # 真 cron job 启动
+  - monitor_first_fire_24h        # 监控第一次 fire 24h
+
+reviewer_paths:
+  path_1_general: true
+  path_2_adversarial: true        # python 代码 + 数据安全
+  path_3_edge_case: true          # cron 时序边界
+
+deployer_target: crontab_inject + qiyi_cron_registry

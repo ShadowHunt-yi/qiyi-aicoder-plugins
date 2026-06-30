@@ -1,0 +1,11 @@
+# contract.yaml — 单 Story 机器契约（项目根，git 忽略）。Planner 写 / Generator·Evaluator·Reviewer 读
+story: <STORY_ID>
+design_points:
+  - id: D1
+    grep: <代码可 grep 的 token>
+acceptance:
+  - ac: AC1
+    test_id: <test 函数名>
+api_schemas:
+  <接口名>:
+    fields: [<真字段全集>]   # 缺标 TODO 待真包补全

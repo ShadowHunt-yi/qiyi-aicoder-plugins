@@ -1,0 +1,7 @@
+{
+  "name": "qiyi-context",
+  "description": "上下文续跑双 skill——qiyi-context-save 采集 git 状态/决策/待办 + 沉淀新学教训进 memory，写带时间戳的 checkpoint 文件到中心目录 ~/.qiyi-context（append-only 永不覆盖、跨 workspace/换机可达）；qiyi-context-restore 从中心目录按文件名时间戳取最新自动读回呈现 + 追读 memory + 三选项续跑菜单。取代人手工粘贴续跑 prompt。",
+  "homepage": "https://github.com/qiyi-workflow/qiyi-aicoder-plugins",
+  "repository": "https://github.com/qiyi-workflow/qiyi-aicoder-plugins",
+  "license": "MIT"
+}

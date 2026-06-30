@@ -1,0 +1,44 @@
+# 开发治理产物排除 · W17-S3 双轨（用户拍板方案 A · 2026-05-28）
+# gitea marketplace 成品边界 = SKILL.md / checks/ / selftest.py / templates/ only
+# tests 移出成品边界 → 收进 dev/tests/（W17-S3 / D5A / D13；成品包不含 tests/）
+#
+# 双轨说明（两条规则平行，不互相替代）：
+#   轨 1 · 业务目标态：§2.5 dev/ 收敛——开发治理产物（contract / 证据 / review /
+#         subagent-share 协同层 / staging / rfc-preview / tests 等）统一收进 dev/，
+#         整目录排除即可（dev/ 一行覆盖）。
+#   轨 2 · 开发仓 P1 现状兼容：本仓 = qiyi-aicoder-env skill 自身开发仓，当前仍有
+#         contract.yaml / .evidence/ / .review/ / docs/ / uat/ 等散落项目根（P1 现状，
+#         尚未物理迁入 dev/）。保留这些散落排除项保自身现状产物不暴露进 marketplace 成品。
+#   ⛔ 不删散落项——删了开发仓 P1 现状产物会被 git 暴露。
+
+# ---- 轨 1：dev/ 收敛结构整目录排除（D12 业务目标态）----
+dev/
+# dev/tests/ —— tests 移出成品边界归 dev/（D13；显式标注归属，覆盖在 dev/ 内）
+dev/tests/
+
+# ---- 轨 2：开发仓 P1 现状散落项保留排除（兼容自身未迁产物，⛔ 不删）----
+contract.yaml
+contract-*.yaml
+stories.yaml
+sprint-status.yaml
+docs/
+uat/
+.rfc-approved
+.planner-done
+# W27-S5 去点新名（兼容期新旧双认 · 旧点名行保留至退役）
+rfc-approved.ini
+planner-done.ini
+.dev-done
+.evidence/
+.review/
+.rfc-preview/
+.*-pass
+.agent-done/
+.agent-heartbeat/
+.agent-abort/
+findings.yaml
+.baseline-converge-rfc.md
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage

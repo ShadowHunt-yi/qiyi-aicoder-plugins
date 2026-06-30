@@ -1,0 +1,20 @@
+# orchestration template for project_kind: java_vue_fullstack
+# Java 后端 + Vue 前端全栈（qiyi 前端 / 业务系统 SPA）
+
+uat_template: java_vue_fullstack.md
+# UAT 主线：role login → vue e2e 业务流（cypress/playwright）→ assert UI state + 调 java API
+
+evaluator_chain:
+  - mvn_test
+  - npm_test
+  - e2e_cypress                   # 或 e2e_playwright
+  - integration_test
+  - role_based_permission_check
+  - db_schema_validate
+
+reviewer_paths:
+  path_1_general: true
+  path_2_adversarial: true        # XSS / CSRF / SQL / 权限 / java 安全
+  path_3_edge_case: true          # UI 边界
+
+deployer_target: jar_package + npm_build + deploy_frontend_backend + health_check

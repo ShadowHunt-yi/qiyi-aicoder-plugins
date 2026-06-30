@@ -1,0 +1,17 @@
+# orchestration template for project_kind: skill_natural_language
+# 纯自然语言 skill（如 qiyi-aicoder-env / qiyi-context / qiyi-feishu-comment）
+
+uat_template: skill_natural_language.md
+# UAT 主线：fresh env install → trigger skill → prompt 输出验断 + marketplace publish gate
+
+evaluator_chain:
+  - agent_dispatch_check          # agent 真 dispatch
+  - prompt_schema_validate        # prompt 输出 schema 验断
+  - marketplace_publish_gate      # marketplace 发布前置检查
+
+reviewer_paths:
+  path_1_general: true
+  path_2_adversarial: false       # 纯 nl skill 无代码安全需求，路 2 不启
+  path_3_edge_case: true          # prompt 极端 case 必查
+
+deployer_target: marketplace_publish
